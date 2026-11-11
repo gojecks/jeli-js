@@ -51,8 +51,14 @@ export class ForDirective {
     }
 
     set forTrackBy(fn) {
+        if (fn === this._forTrackBy) return;
         this.iterable.attachTrackBy(fn);
         this._forTrackBy = fn;
+        // forIn/forOf bind first: re-key rows already diffed so the next diff doesn't rebuild them
+        var rows = this._forValue;
+        if (rows && rows.length === this.iterable.cacheHash.length) {
+            this.iterable.cacheHash = rows.map((item, idx) => this.iterable.trackBy(item, idx));
+        }
     }
     get forTrackBy() {
         return this._forTrackBy;

@@ -89,7 +89,8 @@ function createRoute(url) {
     return ({
         params: {},
         paramsMapping: paramsMapping,
-        regexp: new RegExp("(?:" + url.split("?")[0] + ")$")
+        regexp: new RegExp("(?:" + url.split("?")[0] + ")$"),
+        prefix: new RegExp("^" + url.split("?")[0] + "(?:/|$)")
     });
 }
 
@@ -306,12 +307,15 @@ function lazyLoadRoute(route) {
  */
 function patchParams(route, params, queryParam) {
     route.route.params = extend({}, route.params || {}, params || {});
-    if (queryParam && route.route.paramsMapping.length && !params) {
-        route.route.regexp.exec(queryParam).splice(1)
-            .forEach(function (val, inc) {
-                var isNumber = Number(val);
-                route.route.params[route.route.paramsMapping[inc]] = !isNaN(isNumber) ? isNumber : decodeURIComponent(val);
-            });
+    if (queryParam && route.route.paramsMapping.length) {
+        var matched = route.route.regexp.exec(queryParam);
+        // explicit params win; a lazy route replay can carry its placeholder's empty params
+        matched && matched.splice(1).forEach(function (val, inc) {
+            var name = route.route.paramsMapping[inc];
+            if (params && name in params) return;
+            var isNumber = Number(val);
+            route.route.params[name] = !isNaN(isNumber) ? isNumber : decodeURIComponent(val);
+        });
     }
 }
 
@@ -338,10 +342,21 @@ export function getFallback(urlPath, deep){
             const found = routeCollections[cPath.join('.')];
             if (found){
                 return found;
-            } 
+            }
         }
+
+        // lazy parent named differently from its url: longest matching url wins
+        let lazyParent = null;
+        for (const name in routeCollections) {
+            const route = routeCollections[name];
+            if (route.loadModule && route.url && route.route.prefix.test(urlPath)
+                && (!lazyParent || route.url.length > lazyParent.url.length)) {
+                lazyParent = route;
+            }
+        }
+        if (lazyParent) return lazyParent;
     }
-    
+
     return routeCollections[routeConfig.fallback.name] || null;
 }
 

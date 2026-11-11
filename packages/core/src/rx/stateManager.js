@@ -35,7 +35,7 @@ export class StateManager {
     pushStates(states) {
         this.states.push.apply(this.states, states);
         if (this.current && !this.lastStateIndex) {
-            this.lastStateIndex = this.states.indexOf(name);
+            this.lastStateIndex = this.states.indexOf(this.current);
         }
     }
     next() {

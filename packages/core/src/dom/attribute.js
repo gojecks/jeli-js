@@ -52,7 +52,7 @@ export class AttributeAppender {
             },
             innerhtml: () => this.setValue(nativeElement, 'innerHTML', sce.trustAsHTML(value)),
             src: () => {
-                if (!['IMG', 'IFRAME', 'SOURCE', 'SCRIPT'].includes(nativeElement.tagName))
+                if (!['IMG', 'IFRAME', 'SOURCE', 'SCRIPT', 'VIDEO', 'AUDIO'].includes(nativeElement.tagName))
                     return errorBuilder("src is not a valid property of " + nativeElement.tagName);
                 this.setValue(nativeElement, 'src', value);
             },
@@ -70,11 +70,22 @@ export class AttributeAppender {
 
         if (types[type]) {
             types[type]();
-        } else if (type in nativeElement) {
+        } else if (type in nativeElement && this.isWritable(nativeElement, type)) {
             nativeElement[type] = value;
         } else {
             this.setValue(nativeElement, type, value);
         }
+    }
+
+    // getter-only props (e.g. SVG width/height/viewBox) must be set as attributes
+    static isWritable(nativeElement, prop) {
+        let proto = nativeElement;
+        while (proto) {
+            const desc = Object.getOwnPropertyDescriptor(proto, prop);
+            if (desc) return desc.writable || !!desc.set;
+            proto = Object.getPrototypeOf(proto);
+        }
+        return true;
     }
 
     /**
@@ -95,9 +106,17 @@ export class AttributeAppender {
         ElementClassList.add(nativeElement, value);
     }
 
+    // DOM boolean properties (disabled, checked, hidden, ...) plus readonly, which byType sets as an attribute
+    static isBooleanProp(nativeElement, propName) {
+        return propName === 'readonly' || typeof nativeElement[propName] === 'boolean';
+    }
+
     static setProp(nativeElement, propName, propValue, template) {
         try {
-            if (propValue !== undefined && nativeElement && nativeElement.nodeType === 1){
+            if (!nativeElement || nativeElement.nodeType !== 1) return;
+            // undefined is skipped below, so a boolean bound to `!ready || state.busy` stayed stuck on its old value
+            if (propValue == null && this.isBooleanProp(nativeElement, propName)) propValue = false;
+            if (propValue !== undefined){
                 if (propName === 'class') return this.setClass(nativeElement, propValue);
                 this.byType(propName, nativeElement, propValue, template);
             }   

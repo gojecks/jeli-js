@@ -6,6 +6,45 @@ function wait(ms) {
 }
 
 describe('core render harness (Phase 2: attribute/property bindings)', () => {
+    // regression: SVG width/height are getter-only, assigning them threw in byType
+    it('sets getter-only element properties as attributes', () => {
+        const el = document.createElement('div');
+        Object.defineProperty(el, 'width', { get: () => 'readonly', configurable: true });
+        core.AttributeAppender.byType('width', el, '24');
+        assert.equal(el.getAttribute('width'), '24');
+
+        const input = document.createElement('input');
+        core.AttributeAppender.byType('value', input, 'abc');
+        assert.equal(input.value, 'abc');
+    });
+
+    // regression: `{disabled}="!ready || state.busy"` with busy unset evaluates to undefined, which was skipped,
+    // leaving the button disabled after ready turned true
+    it('treats undefined and null as false for boolean properties', () => {
+        const button = document.createElement('button');
+        core.AttributeAppender.setProp(button, 'disabled', true);
+        assert.equal(button.disabled, true);
+        core.AttributeAppender.setProp(button, 'disabled', undefined);
+        assert.equal(button.disabled, false);
+
+        core.AttributeAppender.setProp(button, 'hidden', true);
+        core.AttributeAppender.setProp(button, 'hidden', null);
+        assert.equal(button.hidden, false);
+
+        const input = document.createElement('input');
+        core.AttributeAppender.setProp(input, 'readonly', true);
+        assert.equal(input.hasAttribute('readonly'), true);
+        core.AttributeAppender.setProp(input, 'readonly', undefined);
+        assert.equal(input.hasAttribute('readonly'), false);
+    });
+
+    it('still leaves non-boolean properties alone when the value is undefined', () => {
+        const input = document.createElement('input');
+        core.AttributeAppender.setProp(input, 'title', 'keep');
+        core.AttributeAppender.setProp(input, 'title', undefined);
+        assert.equal(input.title, 'keep');
+    });
+
     // regression: the compiler moves static aria-*/data-* into their own maps, which the renderer used to ignore
     it('renders static aria-* and data-* attributes from their compiled maps', async () => {
         function TestRoot() {}

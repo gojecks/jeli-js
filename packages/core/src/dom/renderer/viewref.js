@@ -140,6 +140,8 @@ class EmbededViewContext {
             try {
                 // transverse() already populates this view's own bindings synchronously - no changeDetector call needed here (was O(n^2) across a *for batch)
                 transverse(this.compiledElement);
+                // destroyed while rendering: inserting would leave an empty shell in the DOM
+                if (!this.compiledElement) return;
                 if (index)  elementInsertAfter(this.parentRef, nativeElement, targetNode, true);
                 else elementBefore(targetNode, nativeElement);
                 targetNode = null;

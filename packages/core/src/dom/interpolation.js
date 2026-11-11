@@ -147,6 +147,11 @@ export function resolveIdentifier(name, context, componentInstance, notFoundValu
         return scope[name];
     }
 
+    // `in` throws on strings, so members like .length are read directly
+    if (typeof scope === 'string' && scope[name] !== undefined) {
+        return scope[name];
+    }
+
     return (isobject(componentInstance) && (name in componentInstance)) ? componentInstance[name] : notFoundValue;
 }
 
@@ -259,7 +264,7 @@ function parseObjectExpression(expression, context, componentInstance, event) {
          */
         asg: function () {
             const value = generateArguments([expression.right], context, componentInstance, event)[0];
-            return setModelValue(expression.left, context, componentInstance, value);
+            return setModelValue(expression.left, context, componentInstance, value, event);
         },
         /**
          * UnaryExpression Method
@@ -320,19 +325,21 @@ function parseObjectExpression(expression, context, componentInstance, event) {
  * @param {*} key 
  * @param {*} model 
  * @param {*} value 
+ * @param {*} event 
  */
-function setModelValue(key, context, componentInstance, value) {
+function setModelValue(key, context, componentInstance, value, event) {
     const entries = !isarray(key) ? key.split('.') : key.concat();
     let modelContext = (Object.is(context, componentInstance) ? componentInstance : (entries[0] in context ? context : componentInstance));
     let property = entries.pop();
     // array mapped key e.g test.key[idx]
     if (isarray(property)){
-        property = resolveContext(property, context, componentInstance);
+        property = generateArguments([property], context, componentInstance, event)[0];
     }
 
     if(key.length){
         modelContext = entries.reduce((accum, k) => {
-            if(!accum.hasOwnProperty(k)){
+            // only fill missing segments - getters and inherited objects aren't own properties
+            if (accum[k] === undefined || accum[k] === null) {
                 accum[k] = {};
             }
 

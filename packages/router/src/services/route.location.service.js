@@ -221,7 +221,16 @@ export class LocationService {
         if (lastTransitionQueue) {
             // change route
             navigatedPath = lastTransitionQueue[0];
-            route = getRequiredRoute.apply(null, lastTransitionQueue);
+            // stay in the lazy section when no child matches, with the url to match
+            route = getRequiredRoute(navigatedPath, lastTransitionQueue[1], true);
+            if (!route.route.regexp.test(navigatedPath.split('?')[0])) {
+                // a route that needs params or has no url can't be shown here
+                if (!route.url || route.route.paramsMapping.length) {
+                    route = getRequiredRoute(navigatedPath, lastTransitionQueue[1]);
+                }
+                navigatedPath = route.url;
+                this.transitionState.currentState = navigatedPath;
+            }
             this.transitionState.stateQueue.length = 0;
         }
 

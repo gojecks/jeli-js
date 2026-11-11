@@ -50,6 +50,10 @@ export function setText(text, future) {
  * @param {*} obj 
  * @param {*} future 
  */
+function plural(count, unit) {
+    return `${count} ${unit}${count == 1 ? '' : 's'}`;
+}
+
 export function generateTimeAgo(obj, future) {
     const setters = {
         hours: () => {
@@ -68,7 +72,7 @@ export function generateTimeAgo(obj, future) {
         },
         weeks: () => {
             if (obj.time_difference.weeks == 1) {
-                obj.timeago = setText('1 week');
+                obj.timeago = setText('1 week', future);
             } else {
                 obj.timeago = setText(`${obj.time_difference.weeks} weeks`, future);
             }
@@ -77,25 +81,22 @@ export function generateTimeAgo(obj, future) {
             if (obj.time_difference.days == 1) {
                 obj.timeago = future ? 'Tomorrow' : 'Yesterday';
             } else {
-                obj.timeago = + setText(`${obj.time_difference.days} days`, future);
+                obj.timeago = setText(`${obj.time_difference.days} days`, future);
             }
         },
         months: () => {
             const months = obj.time_difference.months;
-            if (months <= 12) {
-                if (months == 1) {
-                    obj.timeago = setText('1 month', future);
-                } else {
-                    obj.timeago = setText(`${months} months`, future);
-                }
+            if (months < 12) {
+                obj.timeago = setText(plural(months, 'month'), future);
             } else {
-                let diff = '' + (months / 12).toFixed(1);
-                diff = diff.split('.').map(Number);
-                obj.timeago = setText(`${diff[0]} years ${(diff[1] > 0 ? ', ' + diff[1] + ' months' : '')}`, future);
+                const remainder = months % 12;
+                const years = plural(Math.floor(months / 12), 'year');
+                obj.timeago = setText(remainder ? `${years}, ${plural(remainder, 'month')}` : years, future);
             }
         },
         seconds: () => {
-            obj.timeago = obj.time_difference.seconds + setText(' seconds', future);
+            const seconds = obj.time_difference.seconds;
+            obj.timeago = (!future && seconds < 5) ? 'Just now' : setText(plural(seconds, 'second'), future);
         }
     };
 
@@ -105,27 +106,27 @@ export function generateTimeAgo(obj, future) {
             setters.months();
         } else if (days){
             setters.days();
-        } else if (obj.time_difference.hours <= 24 && obj.time_difference.minutes > 60) {
+        } else if (obj.time_difference.minutes >= 60) {
             setters.hours();
-        } else if (obj.time_difference.minutes <= 60) {
+        } else if (obj.time_difference.seconds >= 60) {
             setters.minutes();
-        } else if (obj.time_difference.seconds <= 60) {
+        } else {
             setters.seconds();
         }
 
     } else {
-        if (obj.time_difference.seconds <= 60) {
+        if (obj.time_difference.seconds < 60) {
             setters.seconds();
-        } else if (obj.time_difference.minutes <= 60) {
+        } else if (obj.time_difference.minutes < 60) {
             setters.minutes();
         } else {
-            if (obj.time_difference.hours <= 24) {
+            if (obj.time_difference.hours < 24) {
                 setters.hours();
             } else {
-                if (obj.time_difference.days <= 7) {
+                if (obj.time_difference.days < 7) {
                     setters.days();
                 } else {
-                    if (obj.time_difference.weeks <= 4) {
+                    if (obj.time_difference.weeks < 5) {
                         setters.weeks();
                     } else {
                         setters.months();
