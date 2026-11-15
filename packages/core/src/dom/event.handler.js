@@ -30,13 +30,18 @@ export class EventHandler {
         const handler = function ($ev) {
             EventHandler.handleEvent(element, $ev);
         };
+        // name:event-passive=fn() bindings: the browser keeps its default (e.g. scrolling on touchmove)
+        const passiveHandler = function ($ev) {
+            EventHandler.handleEvent(element, $ev, null, true);
+        };
 
         /**
          *
          * @param {*} eventName
          * @param {*} useCapture
+         * @param {*} passive
          */
-        function _registerEvent(eventName, useCapture) {
+        function _registerEvent(eventName, useCapture, passive) {
             if (!eventInstance.registeredEvents.has(eventName)) {
                 /**
                  * events that goes with a . e.g (window.message)
@@ -58,9 +63,10 @@ export class EventHandler {
                         event.pop().split(',').forEach(_customRegistryHandler);                        
                     }
                 } else {
-                    element.nativeElement.addEventListener(eventName, handler, useCapture);
+                    const listener = passive ? passiveHandler : handler;
+                    element.nativeElement.addEventListener(eventName, listener, { capture: useCapture, passive: !!passive });
                     eventInstance.registeredEvents.set(eventName, function () {
-                        element.nativeElement.removeEventListener(eventName, handler);
+                        element.nativeElement.removeEventListener(eventName, listener, useCapture);
                     });
                 }
             }
@@ -68,7 +74,7 @@ export class EventHandler {
 
         for (const event of eventInstance._events) {
             if (!event.custom) {
-                event.name.split(' ').forEach(eventName => _registerEvent(eventName, !!event.target));
+                event.name.split(' ').forEach(eventName => _registerEvent(eventName, !!event.target, event.passive));
             }
         }
     }
@@ -153,11 +159,12 @@ export class EventHandler {
      * @param {*} element
      * @param {*} event
      * @param {*} eventName
+     * @param {*} passive
      */
-    static handleEvent(element, event, eventName) {
+    static handleEvent(element, event, eventName, passive) {
         eventName = eventName || event.type;
         // prevent the default only when its any of these events
-        if (inarray(eventName, ['touchstart', 'touchend', 'touchmove', 'submit'])) {
+        if (!passive && inarray(eventName, ['touchstart', 'touchend', 'touchmove', 'submit'])) {
             event.preventDefault();
         }
 
