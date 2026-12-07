@@ -140,10 +140,5 @@
             }
         }
     },
-    "resolve": {
-        "alias": {
-            "@jeli/helpers":  "../js-helpers/"
-        }
-    },
     "default": "core"
 }

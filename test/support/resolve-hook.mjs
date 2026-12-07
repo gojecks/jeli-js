@@ -8,15 +8,7 @@ import { fileURLToPath } from 'node:url';
  * directly under Node: try the specifier as-is first, and on failure
  * retry with `.js` / `/index.js` appended.
  */
-// apps resolve `@jeli/helpers` to the sibling js-helpers repo (jeli.json resolve.alias), not the stale npm copy -
-// test against the same code (e.g. its deep-equal `isequal`, which LifeCycle.setValue depends on)
-const SIBLING_HELPERS = new URL('../../../js-helpers/', import.meta.url);
-
 export async function resolve(specifier, context, nextResolve) {
-    if (specifier === '@jeli/helpers' || specifier.startsWith('@jeli/helpers/')) {
-        const subpath = specifier === '@jeli/helpers' ? 'index.js' : specifier.slice('@jeli/helpers/'.length);
-        return resolve(new URL(subpath, SIBLING_HELPERS).href, context, nextResolve);
-    }
     if (!specifier.startsWith('.') && !specifier.startsWith('file:')) {
         return nextResolve(specifier, context);
     }

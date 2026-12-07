@@ -50,24 +50,6 @@ if (!globalThis.jeli || !globalThis.jeli.core) {
         if (!(name in globalThis)) globalThis[name] = helpers[name];
     }
 
-    /**
-     * WORKAROUND, not a fix: the installed node_modules/@jeli/helpers@0.0.2 is a
-     * stale published copy that never shipped fns/moveItemInArray.js at all (the
-     * sibling js-helpers *source* repo has it - that's what real builds resolve
-     * against via jeli.json's resolve.alias, so this gap is test-harness-only,
-     * not something real apps hit). @jeli/core's compiled bundle references it
-     * as a bare identifier (same flattened-scope pattern as the isfunction/etc.
-     * workaround above), so without this, any test exercising a *for reorder
-     * throws ReferenceError: moveItemInArray is not defined. Implementation
-     * copied verbatim from js-helpers/fns/moveItemInArray.js.
-     */
-    if (!('moveItemInArray' in globalThis)) {
-        globalThis.moveItemInArray = function moveItemInArray(arr, from, to) {
-            if (!(arr instanceof Array)) return;
-            arr.splice(to, 0, arr.splice(from, 1)[0]);
-        };
-    }
-
     vm.runInThisContext(bundleSource, {
         filename: bundlePath,
         /**

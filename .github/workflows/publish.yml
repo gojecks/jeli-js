@@ -12,14 +12,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      # the tests use ../js-helpers, so check it out alongside
       - uses: actions/checkout@v5
-        with:
-          path: jeli-js
-      - uses: actions/checkout@v5
-        with:
-          repository: gojecks/js-helpers
-          path: js-helpers
 
       - uses: actions/setup-node@v5
         with:
@@ -30,22 +23,18 @@ jobs:
         run: npm install -g npm@latest
 
       - name: Install
-        working-directory: jeli-js
         run: npm install --no-audit --no-fund
 
       - name: Build
-        working-directory: jeli-js
         run: |
           for p in core common form http router i18n; do
             npx jeli build "$p"
           done
 
       - name: Test
-        working-directory: jeli-js
         run: npm test
 
       - name: Publish packages
-        working-directory: jeli-js
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           case "$VERSION" in
