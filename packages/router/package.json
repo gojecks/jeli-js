@@ -1,6 +1,6 @@
 {
   "name": "@jeli/router",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "description": "jeli-js router",
   "main": "public.api.js",
   "types": "./index.d.ts",
