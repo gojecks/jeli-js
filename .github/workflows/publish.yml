@@ -1,0 +1,61 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing + provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # the tests use ../js-helpers, so check it out alongside
+      - uses: actions/checkout@v5
+        with:
+          path: jeli-js
+      - uses: actions/checkout@v5
+        with:
+          repository: gojecks/js-helpers
+          path: js-helpers
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Use an npm that supports trusted publishing
+        run: npm install -g npm@latest
+
+      - name: Install
+        working-directory: jeli-js
+        run: npm install --no-audit --no-fund
+
+      - name: Build
+        working-directory: jeli-js
+        run: |
+          for p in core common form http router i18n; do
+            npx jeli build "$p"
+          done
+
+      - name: Test
+        working-directory: jeli-js
+        run: npm test
+
+      - name: Publish packages
+        working-directory: jeli-js
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          case "$VERSION" in
+            *alpha*) TAG=alpha ;; *beta*) TAG=beta ;; *rc*) TAG=rc ;; *-*) TAG=next ;; *) TAG=latest ;;
+          esac
+          for p in core common form http router i18n; do
+            dir="dist/$p"
+            name=$(node -p "require('./$dir/package.json').name")
+            ver=$(node -p "require('./$dir/package.json').version")
+            if [ "$ver" != "$VERSION" ]; then echo "::error::$name is $ver but the tag is $GITHUB_REF_NAME"; exit 1; fi
+            if npm view "$name@$ver" version >/dev/null 2>&1; then echo "$name@$ver is already published, skipping"; continue; fi
+            (cd "$dir" && npm publish --access public --provenance --tag "$TAG")
+          done
