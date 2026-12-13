@@ -3,22 +3,25 @@
     /** trigged factory **/ 
     factory(__required);
 }(function(__required) {
-    const core = __required(1145);
+    const core = __required(1148);
 const bootStrapApplication = core.bootStrapApplication;
-const AppModule = __required(1179, 'AppModule');
+const AppModule = __required(1182, 'AppModule');
 bootStrapApplication(AppModule);
 }, (function(modules,  self) { 
     'use strict';
     const OD = Object.defineProperty,
     dep_name = 'jeli_chunk_loaded',
-    buildArgs = {"buildTime":1790832897132,"version":"1.0.0","baseHref":"","assetURL":"","production":false},
+    buildArgs = {"buildTime":1796611854197,"version":"1.0.0","baseHref":"","assetURL":"","production":false},
     installedModules = {buildArgs},
     pendingLazyLoad = [];
-    OD(self, dep_name, {
-        set: (value) => {
-            Object.assign(modules, value || {})
-        }
-    });
+    // avoids "Cannot redefine property" when a second Jeli app runs on the same page
+    if (!Object.getOwnPropertyDescriptor(self, dep_name)) {
+        OD(self, dep_name, {
+            set: (value) => {
+                Object.assign(modules, value || {})
+            }
+        });
+    }
 
     function __required(moduleId, property) {
         'use strict';
@@ -85,45 +88,45 @@ bootStrapApplication(AppModule);
     });
 
     return __required;
-})( /** JELI DEPENDECY HUB **/ {1126 : (module, exports, __required, global) => {
+})( /** JELI DEPENDECY HUB **/ {1129 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (str) {
     return typeof str === 'string' && new String(str) instanceof String;
 }
 },
-1127 : (module, exports, __required, global) => {
+1130 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (obj) {
     return Object.prototype.toString.call(obj) === '[object Array]';
 }
 },
-1128 : (module, exports, __required, global) => {
+1131 : (module, exports, __required, global) => {
 "use strict";
-const isarray = __required(1127, 'default');
-const isstring = __required(1126, 'default');
+const isarray = __required(1130, 'default');
+const isstring = __required(1129, 'default');
 exports.default = function (needle, haystack) {
     return (isstring(haystack) || isarray(haystack)) && haystack.indexOf(needle) > -1;
 }
 },
-1129 : (module, exports, __required, global) => {
+1132 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (bool) {
     return Object.prototype.toString.call(bool) === '[object Boolean]';
 }
 },
-1130 : (module, exports, __required, global) => {
+1133 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (val) {
     return typeof val !== 'undefined';
 }
 },
-1131 : (module, exports, __required, global) => {
+1134 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (n) {
     return parseFloat(n) > 0;
 }
 },
-1132 : (module, exports, __required, global) => {
+1135 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (val) {
     if (val && typeof val === 'object') {
@@ -132,7 +135,7 @@ exports.default = function (val) {
     return !val || val === '';
 }
 },
-1133 : (module, exports, __required, global) => {
+1136 : (module, exports, __required, global) => {
 "use strict";
 function equal(a, b) {
     if (a === b)
@@ -176,50 +179,50 @@ function equal(a, b) {
 ;
 exports.default = equal;
 },
-1134 : (module, exports, __required, global) => {
+1137 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (n) {
     return Number(n) === n && n % 1 !== 0;
 }
 },
-1135 : (module, exports, __required, global) => {
+1138 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (fn) {
     return typeof fn === 'function';
 }
 },
-1136 : (module, exports, __required, global) => {
+1139 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (str) {
     return str && typeof str === 'string' && '{['.indexOf(str.charAt(0)) > -1 && '}]'.indexOf(str.charAt(str.length - 1)) > -1;
 }
 },
-1137 : (module, exports, __required, global) => {
+1140 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (val) {
     return null === val;
 }
 },
-1138 : (module, exports, __required, global) => {
+1141 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (n) {
     return Number(n) === n && n % 1 === 0;
 }
 },
-1139 : (module, exports, __required, global) => {
+1142 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (obj) {
     return typeof obj === 'object' && obj instanceof Object && Object.prototype.toString.call(obj) === '[object Object]';
 }
 ;
 },
-1140 : (module, exports, __required, global) => {
+1143 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (val) {
     return typeof val === 'undefined';
 }
 },
-1141 : (module, exports, __required, global) => {
+1144 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (list, item, index) {
     if (index >= list.length) {
@@ -229,7 +232,7 @@ exports.default = function (list, item, index) {
     }
 }
 },
-1142 : (module, exports, __required, global) => {
+1145 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (list, index) {
     if (index >= list.length - 1) {
@@ -239,7 +242,7 @@ exports.default = function (list, index) {
     }
 }
 },
-1143 : (module, exports, __required, global) => {
+1146 : (module, exports, __required, global) => {
 "use strict";
 function moveItemInArray(arr, from, to) {
     if (!(arr instanceof Array))
@@ -248,31 +251,31 @@ function moveItemInArray(arr, from, to) {
 }
 exports.default = moveItemInArray;
 },
-1144 : (module, exports, __required, global) => {
+1147 : (module, exports, __required, global) => {
 "use strict";
 
-exports.inarray = __required(1128, 'default');
-exports.isarray = __required(1127, 'default');
-exports.isboolean = __required(1129, 'default');
-exports.isdefined = __required(1130, 'default');
-exports.isdouble = __required(1131, 'default');
-exports.isempty = __required(1132, 'default');
-exports.isequal = __required(1133, 'default');
-exports.isfloat = __required(1134, 'default');
-exports.isfunction = __required(1135, 'default');
-exports.isjsonstring = __required(1136, 'default');
-exports.isnull = __required(1137, 'default');
-exports.isnumber = __required(1138, 'default');
-exports.isobject = __required(1139, 'default');
-exports.isstring = __required(1126, 'default');
-exports.isundefined = __required(1140, 'default');
-exports.addToArray = __required(1141, 'default');
-exports.removeFromArray = __required(1142, 'default');
-exports.moveItemInArray = __required(1143, 'default');
+exports.inarray = __required(1131, 'default');
+exports.isarray = __required(1130, 'default');
+exports.isboolean = __required(1132, 'default');
+exports.isdefined = __required(1133, 'default');
+exports.isdouble = __required(1134, 'default');
+exports.isempty = __required(1135, 'default');
+exports.isequal = __required(1136, 'default');
+exports.isfloat = __required(1137, 'default');
+exports.isfunction = __required(1138, 'default');
+exports.isjsonstring = __required(1139, 'default');
+exports.isnull = __required(1140, 'default');
+exports.isnumber = __required(1141, 'default');
+exports.isobject = __required(1142, 'default');
+exports.isstring = __required(1129, 'default');
+exports.isundefined = __required(1143, 'default');
+exports.addToArray = __required(1144, 'default');
+exports.removeFromArray = __required(1145, 'default');
+exports.moveItemInArray = __required(1146, 'default');
 },
-1145 : (module, exports, __required, global) => {
+1148 : (module, exports, __required, global) => {
 "use strict";
-const helpers = __required(1144);
+const helpers = __required(1147);
 const isnumber = helpers.isnumber;
 const isarray = helpers.isarray;
 const isnull = helpers.isnull;
@@ -287,7 +290,7 @@ const isequal = helpers.isequal;
 const isobject = helpers.isobject;
 const isfunction = helpers.isfunction;
 const __buildOptions = {
-    'buildTime': 1790832896577,
+    'buildTime': 1796611853848,
     'version': '1.0.0',
     'baseHref': '',
     'assetURL': '',
@@ -671,6 +674,14 @@ class ComponentInjectors extends AbstractInjectorInstance {
             return staticInjectionTokenHandlers[dep.tokenName](this, dep);
     }
 }
+function hasPropertySetter(instance, property) {
+    for (let proto = instance; proto && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
+        const descriptor = Object.getOwnPropertyDescriptor(proto, property);
+        if (descriptor)
+            return typeof descriptor.set === 'function';
+    }
+    return false;
+}
 var _collectPromises = null;
 function enableLifecyclePromiseTracking() {
     _collectPromises = [];
@@ -812,9 +823,15 @@ class LifeCycle {
     }
     setValue(property, value) {
         const hasProp = this.registeredProperty.hasOwnProperty(property);
-        const sameValue = isequal(this.componentInstance[property], value);
-        if (hasProp && sameValue)
+        const current = this.componentInstance[property];
+        if (hasProp && current === value)
             return;
+        if (hasProp && isequal(current, value)) {
+            if (!hasPropertySetter(this.componentInstance, property)) {
+                this.componentInstance[property] = value;
+            }
+            return;
+        }
         if (this.propChanges === null) {
             this.propChanges = {};
         }
@@ -1137,7 +1154,7 @@ class AbstractElementRef {
         this.contentHostRef = parentRef ? parentRef.contentHostRef : null;
         this.componentRef = null;
         this.tagName = (!definition.fromDOM ? definition.name : this.nativeElement.localName).toLowerCase();
-        this.hasContext = !!definition.context || !definition.isc && parentRef && parentRef.hasContext;
+        this.hasContext = !!definition.context || !definition.isc && parentRef && !parentRef.isc && parentRef.hasContext;
         this.type = definition.type;
         this.attr = definition.attr;
         this.isc = definition.isc;
@@ -1156,7 +1173,7 @@ class AbstractElementRef {
                         return localVariables;
                     if (this.componentRef)
                         return this.componentRef.context;
-                    return this.parent && this.parent.context;
+                    return this.parent && this.parent.viewContext;
                 },
                 set: context => {
                     if (!definition.ctx$)
@@ -1168,6 +1185,9 @@ class AbstractElementRef {
             Object.defineProperty(this.nativeElement, $elementContext, { get: () => this.context });
         }
         this.internal_getDefinition = prop => definition[prop];
+    }
+    get viewContext() {
+        return this.isc && this.componentRef ? this.componentRef.context : this.context;
     }
     get componentInstance() {
         const componentRef = this.componentRef || this.hostRef && this.hostRef.componentRef;
@@ -1258,7 +1278,7 @@ function createCustomElement(elementConstructor, attributes) {
                 return this.nativeStrategyCompiler.getPropValue(props[1]);
             },
             set: function (value) {
-                this.nativeStrategyCompiler.setPropValue(props[1], value);
+                this.nativeStrategyCompiler.setPropValue(props, value);
             },
             configurable: true,
             enumerable: true
@@ -1547,7 +1567,9 @@ class AttributeAppender {
                         'IMG',
                         'IFRAME',
                         'SOURCE',
-                        'SCRIPT'
+                        'SCRIPT',
+                        'VIDEO',
+                        'AUDIO'
                     ].includes(nativeElement.tagName))
                     return errorBuilder('src is not a valid property of ' + nativeElement.tagName);
                 this.setValue(nativeElement, 'src', value);
@@ -1565,15 +1587,43 @@ class AttributeAppender {
         };
         if (types[type]) {
             types[type]();
-        } else if (type in nativeElement) {
+        } else if (type in nativeElement && this.isWritable(nativeElement, type)) {
             nativeElement[type] = value;
         } else {
             this.setValue(nativeElement, type, value);
         }
     }
+    static isWritable(nativeElement, prop) {
+        let proto = nativeElement;
+        while (proto) {
+            const desc = Object.getOwnPropertyDescriptor(proto, prop);
+            if (desc)
+                return desc.writable || !!desc.set;
+            proto = Object.getPrototypeOf(proto);
+        }
+        return true;
+    }
+    static setClass(nativeElement, value) {
+        if (isobject(value))
+            return ElementClassList.add(nativeElement, value);
+        const next = ElementClassList.toClass(value);
+        const prev = nativeElement.$$boundClass || [];
+        ElementClassList.remove(nativeElement, prev.filter(c => !next.includes(c)).join(' '));
+        nativeElement.$$boundClass = next.filter(c => prev.includes(c) || !nativeElement.classList.contains(c));
+        ElementClassList.add(nativeElement, value);
+    }
+    static isBooleanProp(nativeElement, propName) {
+        return propName === 'readonly' || typeof nativeElement[propName] === 'boolean';
+    }
     static setProp(nativeElement, propName, propValue, template) {
         try {
-            if (propValue !== undefined && nativeElement && nativeElement.nodeType === 1) {
+            if (!nativeElement || nativeElement.nodeType !== 1)
+                return;
+            if (propValue == null && this.isBooleanProp(nativeElement, propName))
+                propValue = false;
+            if (propValue !== undefined) {
+                if (propName === 'class')
+                    return this.setClass(nativeElement, propValue);
                 this.byType(propName, nativeElement, propValue, template);
             }
         } catch (e) {
@@ -2020,7 +2070,7 @@ function SubscribeObservables(componentRef, fn) {
 }
 function textNodeCompiler(textNodeRef) {
     function setValue() {
-        var value = typeof textNodeRef.ast[1] === 'function' ? textNodeRef.ast[1](textNodeRef.parent.context, textNodeRef.parent.componentInstance) : compileTemplate(textNodeRef.ast, textNodeRef.parent.context, textNodeRef.parent.componentInstance);
+        var value = typeof textNodeRef.ast[1] === 'function' ? textNodeRef.ast[1](textNodeRef.parent.viewContext, textNodeRef.parent.componentInstance) : compileTemplate(textNodeRef.ast, textNodeRef.parent.viewContext, textNodeRef.parent.componentInstance);
         if (textNodeRef.nativeNode.nodeValue === value)
             return;
         textNodeRef.nativeNode.nodeValue = value;
@@ -2049,6 +2099,7 @@ function cleanupElementRef(elementRef) {
 ;
 function setupAttributeObservers(element, attrObservers) {
     var observerStarted = false;
+    var lastAppliedValues = {};
     var observerKeys = Object.keys(attrObservers);
     var unsubscribe = SubscribeObservables(element.hostRef.componentRef, observe);
     attachElementObserver(element, unsubscribe);
@@ -2077,6 +2128,10 @@ function setupAttributeObservers(element, attrObservers) {
         function attributeEvaluator(propName, template) {
             var compiledFn = Array.isArray(template) ? template[1] : template.compiledFn;
             var value = typeof compiledFn === 'function' ? compiledFn(element.context, element.componentInstance) : compileTemplate(template, element.context, element.componentInstance);
+            var isPrimitive = value === null || typeof value !== 'object';
+            if (isPrimitive && lastAppliedValues.hasOwnProperty(propName) && lastAppliedValues[propName] === value)
+                return;
+            lastAppliedValues[propName] = isPrimitive ? value : undefined;
             AttributeAppender.setProp(element.nativeElement, propName, value, template);
         }
         observerStarted = true;
@@ -2237,6 +2292,12 @@ class jitBuilder {
         if (definition.attr) {
             AttributeAppender.set(elementRef.nativeElement, definition.attr);
         }
+        if (definition.aria) {
+            AttributeAppender.singleOrMultipeUpdate(elementRef.nativeElement, 'aria-', definition.aria);
+        }
+        if (definition.data) {
+            AttributeAppender.singleOrMultipeUpdate(elementRef.nativeElement, 'data-', definition.data);
+        }
         if (definition.children) {
             if (elementRef._adopted) {
                 elementRef._hydrateCursor = elementRef.nativeElement.firstChild;
@@ -2285,15 +2346,24 @@ class jitBuilder {
         if (!isNativeMode) {
             haveLocalVairables = definition.$ctx && 'object' == typeof definition.$ctx;
             if (haveLocalVairables)
-                context = createLocalVariables(definition.$ctx, parent.context, context);
+                context = createLocalVariables(definition.$ctx, parent.viewContext, context);
         }
         let placedCount = 0;
         const useHostLoopContext = !definition.$ctx && hostRef.hasContext;
+        let loopContextParent = null;
+        if (useHostLoopContext && !isNativeMode) {
+            loopContextParent = new AbstractElementRef({
+                name: '#',
+                type: 11
+            }, hostRef.parent);
+            loopContextParent.context = hostRef.context;
+            loopContextParent.hasContext = true;
+        }
         function createAndAppend(element) {
             placedCount++;
             let child = element;
             if (!isNativeMode) {
-                child = jitBuilder.compile(element, definition.$ctx == true ? parent : useHostLoopContext ? hostRef : hostRef.parent, viewContainer, useHostLoopContext ? hostRef.context : context);
+                child = jitBuilder.compile(element, definition.$ctx == true ? parent : loopContextParent || hostRef.parent, viewContainer, useHostLoopContext ? hostRef.context : context);
                 if (haveLocalVairables)
                     child.context = context;
                 child.contentHostRef = hostRef.componentRef;
@@ -2336,7 +2406,7 @@ class jitBuilder {
             parent: { get: () => parent }
         });
         function checkAndCompileTemplate(fromObserver) {
-            var ctxArg = context || parent.context;
+            var ctxArg = context || parent.viewContext;
             var templateId = typeof def.$templateId.compiledFn === 'function' ? def.$templateId.compiledFn(ctxArg, parent.componentInstance) : getFilteredTemplateValue(def.$templateId, ctxArg, parent.componentInstance);
             if (currentValue != templateId) {
                 unsubscribeScheduler();
@@ -2531,9 +2601,14 @@ class EmbededViewContext {
         const componentRefContext = createLocalVariables(templateContext, context, parentRef.context);
         this.compiledElement = templateRef.createElement(parentRef, null, componentRefContext);
         if (this.compiledElement) {
-            this.compiledElement.hasContext = !!templateContext;
-            if (this.compiledElement.hasContext) {
+            if (templateContext) {
+                this.compiledElement.hasContext = true;
                 this.compiledElement.context = componentRefContext;
+            } else if (!context && parentRef.hasContext) {
+                this.compiledElement.hasContext = true;
+                this.compiledElement.context = parentRef.context;
+            } else {
+                this.compiledElement.hasContext = false;
             }
         }
     }
@@ -2551,6 +2626,8 @@ class EmbededViewContext {
         this.unsubscribeScheduler = scheduler.schedule(() => {
             try {
                 transverse(this.compiledElement);
+                if (!this.compiledElement)
+                    return;
                 if (index)
                     elementInsertAfter(this.parentRef, nativeElement, targetNode, true);
                 else
@@ -2686,7 +2763,10 @@ class EventHandler {
         const handler = function ($ev) {
             EventHandler.handleEvent(element, $ev);
         };
-        function _registerEvent(eventName, useCapture) {
+        const passiveHandler = function ($ev) {
+            EventHandler.handleEvent(element, $ev, null, true);
+        };
+        function _registerEvent(eventName, useCapture, passive) {
             if (!eventInstance.registeredEvents.has(eventName)) {
                 if (eventName.includes('.')) {
                     const event = eventName.split('.');
@@ -2701,16 +2781,20 @@ class EventHandler {
                         event.pop().split(',').forEach(_customRegistryHandler);
                     }
                 } else {
-                    element.nativeElement.addEventListener(eventName, handler, useCapture);
+                    const listener = passive ? passiveHandler : handler;
+                    element.nativeElement.addEventListener(eventName, listener, {
+                        capture: useCapture,
+                        passive: !!passive
+                    });
                     eventInstance.registeredEvents.set(eventName, function () {
-                        element.nativeElement.removeEventListener(eventName, handler);
+                        element.nativeElement.removeEventListener(eventName, listener, useCapture);
                     });
                 }
             }
         }
         for (const event of eventInstance._events) {
             if (!event.custom) {
-                event.name.split(' ').forEach(eventName => _registerEvent(eventName, !!event.target));
+                event.name.split(' ').forEach(eventName => _registerEvent(eventName, !!event.target, event.passive));
             }
         }
     }
@@ -2754,9 +2838,9 @@ class EventHandler {
             }
         }
     }
-    static handleEvent(element, event, eventName) {
+    static handleEvent(element, event, eventName, passive) {
         eventName = eventName || event.type;
-        if (inarray(eventName, [
+        if (!passive && inarray(eventName, [
                 'touchstart',
                 'touchend',
                 'touchmove',
@@ -2913,6 +2997,9 @@ function resolveIdentifier(name, context, componentInstance, notFoundValue = nul
     if (scope !== null && typeof scope === 'object' && name in scope) {
         return scope[name];
     }
+    if (typeof scope === 'string' && scope[name] !== undefined) {
+        return scope[name];
+    }
     return isobject(componentInstance) && name in componentInstance ? componentInstance[name] : notFoundValue;
 }
 function resolveCall(name, args, context, componentInstance) {
@@ -2967,7 +3054,7 @@ function parseObjectExpression(expression, context, componentInstance, event) {
         },
         asg: function () {
             const value = generateArguments([expression.right], context, componentInstance, event)[0];
-            return setModelValue(expression.left, context, componentInstance, value);
+            return setModelValue(expression.left, context, componentInstance, value, event);
         },
         una: function () {
             let val = resolveValueFromContext(expression.args, context, componentInstance, event);
@@ -3033,16 +3120,16 @@ function parseObjectExpression(expression, context, componentInstance, event) {
     };
     return internalParser[expression.type] && internalParser[expression.type]();
 }
-function setModelValue(key, context, componentInstance, value) {
+function setModelValue(key, context, componentInstance, value, event) {
     const entries = !isarray(key) ? key.split('.') : key.concat();
     let modelContext = Object.is(context, componentInstance) ? componentInstance : entries[0] in context ? context : componentInstance;
     let property = entries.pop();
     if (isarray(property)) {
-        property = resolveContext(property, context, componentInstance);
+        property = generateArguments([property], context, componentInstance, event)[0];
     }
     if (key.length) {
         modelContext = entries.reduce((accum, k) => {
-            if (!accum.hasOwnProperty(k)) {
+            if (accum[k] === undefined || accum[k] === null) {
                 accum[k] = {};
             }
             return accum[k];
@@ -3331,7 +3418,7 @@ class StateManager {
     pushStates(states) {
         this.states.push.apply(this.states, states);
         if (this.current && !this.lastStateIndex) {
-            this.lastStateIndex = this.states.indexOf(name);
+            this.lastStateIndex = this.states.indexOf(this.current);
         }
     }
     next() {
@@ -4383,19 +4470,19 @@ __required.r(exports, 'InterceptorResolver', InterceptorResolver);
 __required.r(exports, 'LazyLoader', LazyLoader);
 
 },
-1146 : (module, exports, __required, global) => {
+1149 : (module, exports, __required, global) => {
 "use strict";
-const helpers = __required(1144);
+const helpers = __required(1147);
 const isundefined = helpers.isundefined;
 const isfunction = helpers.isfunction;
 const isarray = helpers.isarray;
 const isobject = helpers.isobject;
 const isequal = helpers.isequal;
-const core = __required(1145);
+const core = __required(1148);
 const ElementClassList = core.ElementClassList;
 const IterableProfiler = core.IterableProfiler;
 const __buildOptions = {
-    'buildTime': 1790832896642,
+    'buildTime': 1796611853893,
     'version': '1.0.0',
     'baseHref': '',
     'assetURL': '',
@@ -4452,8 +4539,14 @@ class ForDirective {
         return this._forValue;
     }
     set forTrackBy(fn) {
+        if (fn === this._forTrackBy)
+            return;
         this.iterable.attachTrackBy(fn);
         this._forTrackBy = fn;
+        var rows = this._forValue;
+        if (rows && rows.length === this.iterable.cacheHash.length) {
+            this.iterable.cacheHash = rows.map((item, idx) => this.iterable.trackBy(item, idx));
+        }
     }
     get forTrackBy() {
         return this._forTrackBy;
@@ -4970,12 +5063,12 @@ __required.r(exports, 'ReversePipe', ReversePipe);
 __required.r(exports, 'SizeToUnitPipe', SizeToUnitPipe);
 
 },
-1147 : (module, exports, __required, global) => {
+1150 : (module, exports, __required, global) => {
 "use strict";
-const core = __required(1145);
+const core = __required(1148);
 const ProviderToken = core.ProviderToken;
 const __buildOptions = {
-    'buildTime': 1790832896681,
+    'buildTime': 1796611853928,
     'version': '1.0.0',
     'baseHref': '',
     'assetURL': '',
@@ -5018,6 +5111,9 @@ function DateStringConverter(dateString) {
 function setText(text, future) {
     return text + (future ? ' from now' : ' ago');
 }
+function plural(count, unit) {
+    return `${ count } ${ unit }${ count == 1 ? '' : 's' }`;
+}
 function generateTimeAgo(obj, future) {
     const setters = {
         hours: () => {
@@ -5036,7 +5132,7 @@ function generateTimeAgo(obj, future) {
         },
         weeks: () => {
             if (obj.time_difference.weeks == 1) {
-                obj.timeago = setText('1 week');
+                obj.timeago = setText('1 week', future);
             } else {
                 obj.timeago = setText(`${ obj.time_difference.weeks } weeks`, future);
             }
@@ -5045,25 +5141,22 @@ function generateTimeAgo(obj, future) {
             if (obj.time_difference.days == 1) {
                 obj.timeago = future ? 'Tomorrow' : 'Yesterday';
             } else {
-                obj.timeago = +setText(`${ obj.time_difference.days } days`, future);
+                obj.timeago = setText(`${ obj.time_difference.days } days`, future);
             }
         },
         months: () => {
             const months = obj.time_difference.months;
-            if (months <= 12) {
-                if (months == 1) {
-                    obj.timeago = setText('1 month', future);
-                } else {
-                    obj.timeago = setText(`${ months } months`, future);
-                }
+            if (months < 12) {
+                obj.timeago = setText(plural(months, 'month'), future);
             } else {
-                let diff = '' + (months / 12).toFixed(1);
-                diff = diff.split('.').map(Number);
-                obj.timeago = setText(`${ diff[0] } years ${ diff[1] > 0 ? ', ' + diff[1] + ' months' : '' }`, future);
+                const remainder = months % 12;
+                const years = plural(Math.floor(months / 12), 'year');
+                obj.timeago = setText(remainder ? `${ years }, ${ plural(remainder, 'month') }` : years, future);
             }
         },
         seconds: () => {
-            obj.timeago = obj.time_difference.seconds + setText(' seconds', future);
+            const seconds = obj.time_difference.seconds;
+            obj.timeago = !future && seconds < 5 ? 'Just now' : setText(plural(seconds, 'second'), future);
         }
     };
     if (future) {
@@ -5072,26 +5165,26 @@ function generateTimeAgo(obj, future) {
             setters.months();
         } else if (days) {
             setters.days();
-        } else if (obj.time_difference.hours <= 24 && obj.time_difference.minutes > 60) {
+        } else if (obj.time_difference.minutes >= 60) {
             setters.hours();
-        } else if (obj.time_difference.minutes <= 60) {
+        } else if (obj.time_difference.seconds >= 60) {
             setters.minutes();
-        } else if (obj.time_difference.seconds <= 60) {
+        } else {
             setters.seconds();
         }
     } else {
-        if (obj.time_difference.seconds <= 60) {
+        if (obj.time_difference.seconds < 60) {
             setters.seconds();
-        } else if (obj.time_difference.minutes <= 60) {
+        } else if (obj.time_difference.minutes < 60) {
             setters.minutes();
         } else {
-            if (obj.time_difference.hours <= 24) {
+            if (obj.time_difference.hours < 24) {
                 setters.hours();
             } else {
-                if (obj.time_difference.days <= 7) {
+                if (obj.time_difference.days < 7) {
                     setters.days();
                 } else {
-                    if (obj.time_difference.weeks <= 4) {
+                    if (obj.time_difference.weeks < 5) {
                         setters.weeks();
                     } else {
                         setters.months();
@@ -5394,7 +5487,7 @@ __required.r(exports, 'dateTimeFilterFN', dateTimeFilterFN);
 __required.r(exports, 'TimeAgoFilterFn', TimeAgoFilterFn);
 
 },
-1148 : (module, exports, __required, global) => {
+1151 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function () {
     return {
@@ -5411,27 +5504,27 @@ exports.default = function () {
     };
 }
 },
-1149 : (module, exports, __required, global) => {
+1152 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (str) {
     return str.replace(/^([A-Z])|[\s-_](\w)/g, (_, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
 }
 },
-1150 : (module, exports, __required, global) => {
+1153 : (module, exports, __required, global) => {
 "use strict";
-const camelCase = __required(1149, 'default');
+const camelCase = __required(1152, 'default');
 exports.default = function (str) {
     return str.charAt(0).toUpperCase() + camelCase(str.substring(1));
 }
 },
-1151 : (module, exports, __required, global) => {
+1154 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (str) {
-    return (str | '').replace(/[A-Z]/g, (a, k, t) => '-' != t[k - 1] ? '-' + a.toLowerCase() : a.toLowerCase());
+    return (str || '').replace(/[A-Z]/g, (a, k, t) => '-' != t[k - 1] ? '-' + a.toLowerCase() : a.toLowerCase());
 }
 ;
 },
-1152 : (module, exports, __required, global) => {
+1155 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (name, value) {
     if (typeof value != 'undefined') {
@@ -5486,7 +5579,7 @@ function getCookie(name) {
     return cookieValue;
 }
 },
-1153 : (module, exports, __required, global) => {
+1156 : (module, exports, __required, global) => {
 "use strict";
 function extend() {
     var extended = {};
@@ -5521,9 +5614,9 @@ function extend() {
 }
 exports.default = extend;
 },
-1154 : (module, exports, __required, global) => {
+1157 : (module, exports, __required, global) => {
 "use strict";
-const extend = __required(1153, 'default');
+const extend = __required(1156, 'default');
 exports.default = function (item, deep) {
     var type = {};
     if (Object.prototype.toString.call(item) === '[object Array]') {
@@ -5551,7 +5644,7 @@ exports.default = function (item, deep) {
     return extend(type, item);
 }
 },
-1155 : (module, exports, __required, global) => {
+1158 : (module, exports, __required, global) => {
 "use strict";
 function copyFrom(to, from) {
     for (var key in to) {
@@ -5567,15 +5660,15 @@ function copyFrom(to, from) {
 }
 exports.default = copyFrom;
 },
-1156 : (module, exports, __required, global) => {
+1159 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (obj) {
     return Object.keys(obj).length;
 }
 },
-1157 : (module, exports, __required, global) => {
+1160 : (module, exports, __required, global) => {
 "use strict";
-const isobject = __required(1139, 'default');
+const isobject = __required(1142, 'default');
 exports.default = function (objToInspect) {
     var isObject = isobject(objToInspect);
     function contains(ins) {
@@ -5625,7 +5718,7 @@ exports.default = function (objToInspect) {
     };
 }
 },
-1158 : (module, exports, __required, global) => {
+1161 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (code) {
     var hash = 0, i, chr, len;
@@ -5639,7 +5732,7 @@ exports.default = function (code) {
     return hash;
 }
 },
-1159 : (module, exports, __required, global) => {
+1162 : (module, exports, __required, global) => {
 "use strict";
 var logLevels = {
     DEBUG: 4,
@@ -5690,7 +5783,7 @@ var logger = {
 };
 exports.default = logger;
 },
-1160 : (module, exports, __required, global) => {
+1163 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (e) {
     var uid = '';
@@ -5701,7 +5794,7 @@ exports.default = function (e) {
     return uid;
 }
 },
-1161 : (module, exports, __required, global) => {
+1164 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (arr) {
     return arr.reduce(function (all, item, index) {
@@ -5712,11 +5805,11 @@ exports.default = function (arr) {
     }, []);
 }
 },
-1162 : (module, exports, __required, global) => {
+1165 : (module, exports, __required, global) => {
 "use strict";
-const isFunction = __required(1135, 'default');
-const isObject = __required(1139, 'default');
-const isArray = __required(1127, 'default');
+const isFunction = __required(1138, 'default');
+const isObject = __required(1142, 'default');
+const isArray = __required(1130, 'default');
 function serialize(obj) {
     if (!obj)
         return;
@@ -5749,7 +5842,7 @@ function serialize(obj) {
 }
 exports.default = serialize;
 },
-1163 : (module, exports, __required, global) => {
+1166 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (str, regexp) {
     return (str || '').split(regexp).map(function (val) {
@@ -5757,7 +5850,7 @@ exports.default = function (str, regexp) {
     });
 }
 },
-1164 : (module, exports, __required, global) => {
+1167 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (str, replacerObj) {
     var newObj;
@@ -5772,15 +5865,17 @@ exports.default = function (str, replacerObj) {
     return newObj;
 }
 },
-1165 : (module, exports, __required, global) => {
+1168 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (par) {
     if (!par || typeof par !== 'string')
         return {};
     return par.split('&').reduce(function (accum, val) {
         if (val) {
-            var splitPairs = val.split('=');
-            accum[splitPairs[0]] = splitPairs[1] ? parseJSON(splitPairs[1]) : splitPairs[1];
+            var at = val.indexOf('=');
+            var key = decode(at < 0 ? val : val.slice(0, at));
+            var value = at < 0 ? undefined : val.slice(at + 1);
+            accum[key] = value ? parseJSON(decode(value)) : value;
         }
         return accum;
     }, {});
@@ -5791,9 +5886,16 @@ exports.default = function (par) {
         }
         return str;
     }
+    function decode(str) {
+        try {
+            return decodeURIComponent(str);
+        } catch (e) {
+            return str;
+        }
+    }
 }
 },
-1166 : (module, exports, __required, global) => {
+1169 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function ($boolValue) {
     return {
@@ -5810,7 +5912,7 @@ exports.default = function ($boolValue) {
     }[$boolValue];
 }
 },
-1167 : (module, exports, __required, global) => {
+1170 : (module, exports, __required, global) => {
 "use strict";
 exports.default = function (size) {
     var t = Math.floor(Math.log(size, 1024));
@@ -5825,35 +5927,35 @@ exports.default = function (size) {
     return Math.round(size / Math.pow(1024, t), 2) + ' ' + unit[t];
 }
 },
-1168 : (module, exports, __required, global) => {
+1171 : (module, exports, __required, global) => {
 "use strict";
 
-exports.base64 = __required(1148, 'default');
-exports.cookie = __required(1152, 'default');
-exports.copy = __required(1154, 'default');
-exports.copyfrom = __required(1155, 'default');
-exports.count = __required(1156, 'default');
-exports.expect = __required(1157, 'default');
-exports.extend = __required(1153, 'default');
-exports.hashcode = __required(1158, 'default');
-exports.logger = __required(1159, 'default');
-exports.makeuid = __required(1160, 'default');
-exports.nodubs = __required(1161, 'default');
-exports.serialize = __required(1162, 'default');
-exports.splitntrim = __required(1163, 'default');
-exports.toobject = __required(1164, 'default');
-exports.unserialize = __required(1165, 'default');
-exports.camelcase = __required(1149, 'default');
-exports.pascalCase = __required(1150, 'default');
-exports.kebabCase = __required(1151, 'default');
-exports.simpleBooleanParser = __required(1166, 'default');
-exports.sizetounit = __required(1167, 'default');
+exports.base64 = __required(1151, 'default');
+exports.cookie = __required(1155, 'default');
+exports.copy = __required(1157, 'default');
+exports.copyfrom = __required(1158, 'default');
+exports.count = __required(1159, 'default');
+exports.expect = __required(1160, 'default');
+exports.extend = __required(1156, 'default');
+exports.hashcode = __required(1161, 'default');
+exports.logger = __required(1162, 'default');
+exports.makeuid = __required(1163, 'default');
+exports.nodubs = __required(1164, 'default');
+exports.serialize = __required(1165, 'default');
+exports.splitntrim = __required(1166, 'default');
+exports.toobject = __required(1167, 'default');
+exports.unserialize = __required(1168, 'default');
+exports.camelcase = __required(1152, 'default');
+exports.pascalCase = __required(1153, 'default');
+exports.kebabCase = __required(1154, 'default');
+exports.simpleBooleanParser = __required(1169, 'default');
+exports.sizetounit = __required(1170, 'default');
 },
-1169 : (module, exports, __required, global) => {
+1172 : (module, exports, __required, global) => {
 "use strict";
-const utils = __required(1168);
+const utils = __required(1171);
 const extend = utils.extend;
-const helpers = __required(1144);
+const helpers = __required(1147);
 const inarray = helpers.inarray;
 const isboolean = helpers.isboolean;
 const isempty = helpers.isempty;
@@ -5862,14 +5964,14 @@ const isequal = helpers.isequal;
 const isarray = helpers.isarray;
 const isundefined = helpers.isundefined;
 const isobject = helpers.isobject;
-const core = __required(1145);
+const core = __required(1148);
 const AttributeAppender = core.AttributeAppender;
 const closureRef = core.closureRef;
 const ProviderToken = core.ProviderToken;
 const EventEmitter = core.EventEmitter;
 const errorBuilder = core.errorBuilder;
 const __buildOptions = {
-    'buildTime': 1790832896836,
+    'buildTime': 1796611854016,
     'version': '1.0.0',
     'baseHref': '',
     'assetURL': '',
@@ -6015,7 +6117,7 @@ class FormValidationStack {
     static EMAILVALIDATION(value) {
         if (emptyCheck(value))
             return true;
-        var regExp = '^(([\\w]+(\\.[\\w]+)*)|(".+"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$';
+        var regExp = '^(([A-Za-z0-9!#$%&\'*+/=?^_`{|}~-]+(\\.[A-Za-z0-9!#$%&\'*+/=?^_`{|}~-]+)*)|(".+"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$';
         return FormValidationStack.PATTERN(value, regExp);
     }
     static ISEMPTY(val, def) {
@@ -7423,23 +7525,23 @@ __required.r(exports, 'RangeEventBinder', RangeEventBinder);
 __required.r(exports, 'FormRepeaterService', FormRepeaterService);
 
 },
-1170 : (module, exports, __required, global) => {
+1173 : (module, exports, __required, global) => {
 "use strict";
-const utils = __required(1168);
+const utils = __required(1171);
 const serialize = utils.serialize;
-const helpers = __required(1144);
+const helpers = __required(1147);
 const isnull = helpers.isnull;
 const isstring = helpers.isstring;
 const isundefined = helpers.isundefined;
 const isobject = helpers.isobject;
 const inarray = helpers.inarray;
-const core = __required(1145);
+const core = __required(1148);
 const ProviderToken = core.ProviderToken;
 const InterceptorResolver = core.InterceptorResolver;
 const Subject = core.Subject;
 const ChangeDetector = core.ChangeDetector;
 const __buildOptions = {
-    'buildTime': 1790832896881,
+    'buildTime': 1796611854049,
     'version': '1.0.0',
     'baseHref': '',
     'assetURL': '',
@@ -7874,12 +7976,12 @@ __required.r(exports, 'useXhrTransport', useXhrTransport);
 __required.r(exports, 'FetchXHRAdapter', FetchXHRAdapter);
 
 },
-1171 : (module, exports, __required, global) => {
+1174 : (module, exports, __required, global) => {
 "use strict";
-const utils = __required(1168);
+const utils = __required(1171);
 const unserialize = utils.unserialize;
 const extend = utils.extend;
-const core = __required(1145);
+const core = __required(1148);
 const APP_BOOTSTRAP = core.APP_BOOTSTRAP;
 const AttributeAppender = core.AttributeAppender;
 const EventEmitter = core.EventEmitter;
@@ -7892,7 +7994,7 @@ const compileModule = core.compileModule;
 const DOMHelper = core.DOMHelper;
 const ComponentFactoryResolver = core.ComponentFactoryResolver;
 const __buildOptions = {
-    'buildTime': 1790832897037,
+    'buildTime': 1796611854131,
     'version': '1.0.0',
     'baseHref': '',
     'assetURL': '',
@@ -7955,7 +8057,8 @@ function createRoute(url) {
     return {
         params: {},
         paramsMapping: paramsMapping,
-        regexp: new RegExp('(?:' + url.split('?')[0] + ')$')
+        regexp: new RegExp('(?:' + url.split('?')[0] + ')$'),
+        prefix: new RegExp('^' + url.split('?')[0] + '(?:/|$)')
     };
 }
 function addViewMatcher(viewId, route, viewsArray) {
@@ -8083,10 +8186,14 @@ function lazyLoadRoute(route) {
 }
 function patchParams(route, params, queryParam) {
     route.route.params = extend({}, route.params || {}, params || {});
-    if (queryParam && route.route.paramsMapping.length && !params) {
-        route.route.regexp.exec(queryParam).splice(1).forEach(function (val, inc) {
+    if (queryParam && route.route.paramsMapping.length) {
+        var matched = route.route.regexp.exec(queryParam);
+        matched && matched.splice(1).forEach(function (val, inc) {
+            var name = route.route.paramsMapping[inc];
+            if (params && name in params)
+                return;
             var isNumber = Number(val);
-            route.route.params[route.route.paramsMapping[inc]] = !isNaN(isNumber) ? isNumber : decodeURIComponent(val);
+            route.route.params[name] = !isNaN(isNumber) ? isNumber : decodeURIComponent(val);
         });
     }
 }
@@ -8103,6 +8210,15 @@ function getFallback(urlPath, deep) {
                 return found;
             }
         }
+        let lazyParent = null;
+        for (const name in routeCollections) {
+            const route = routeCollections[name];
+            if (route.loadModule && route.url && route.route.prefix.test(urlPath) && (!lazyParent || route.url.length > lazyParent.url.length)) {
+                lazyParent = route;
+            }
+        }
+        if (lazyParent)
+            return lazyParent;
     }
     return routeCollections[routeConfig.fallback.name] || null;
 }
@@ -8430,7 +8546,14 @@ class LocationService {
         var lastTransitionQueue = this.transitionState.stateQueue.pop();
         if (lastTransitionQueue) {
             navigatedPath = lastTransitionQueue[0];
-            route = getRequiredRoute.apply(null, lastTransitionQueue);
+            route = getRequiredRoute(navigatedPath, lastTransitionQueue[1], true);
+            if (!route.route.regexp.test(navigatedPath.split('?')[0])) {
+                if (!route.url || route.route.paramsMapping.length) {
+                    route = getRequiredRoute(navigatedPath, lastTransitionQueue[1]);
+                }
+                navigatedPath = route.url;
+                this.transitionState.currentState = navigatedPath;
+            }
             this.transitionState.stateQueue.length = 0;
         }
         if (this.changed(navigatedPath)) {
@@ -8921,9 +9044,9 @@ __required.r(exports, 'AbstractStrategy', AbstractStrategy);
 __required.r(exports, 'PathStrategyService', PathStrategyService);
 
 },
-1172 : (module, exports, __required, global) => {
+1175 : (module, exports, __required, global) => {
 "use strict";
-const core = __required(1145);
+const core = __required(1148);
 /** compiled CalculatorComponent **/
 
 function CalculatorComponent() {
@@ -8984,12 +9107,12 @@ CalculatorComponent.view = /** jeli template **/ (viewRef) => { 'use strict'; va
 __required.r(exports, 'CalculatorComponent', CalculatorComponent);
 
 },
-1173 : (module, exports, __required, global) => {
+1176 : (module, exports, __required, global) => {
 "use strict";
-const common = __required(1146);
-const ItemList = __required(1176, 'ItemList');
-const core = __required(1145);
-const form = __required(1169);
+const common = __required(1149);
+const ItemList = __required(1179, 'ItemList');
+const core = __required(1148);
+const form = __required(1172);
 const FormControlService = form.FormControlService;
 /** compiled RouterPageElement **/
 
@@ -9066,13 +9189,13 @@ RouterPageElement.view = /** jeli template **/ (viewRef) => { 'use strict'; var 
 __required.r(exports, 'RouterPageElement', RouterPageElement);
 
 },
-1174 : (module, exports, __required, global) => {
+1177 : (module, exports, __required, global) => {
 "use strict";
-const RouterPageElement = __required(1173, 'RouterPageElement');
-const CalculatorComponent = __required(1172, 'CalculatorComponent');
-const core = __required(1145);
+const RouterPageElement = __required(1176, 'RouterPageElement');
+const CalculatorComponent = __required(1175, 'CalculatorComponent');
+const core = __required(1148);
 const INITIALIZERS = core.INITIALIZERS;
-const router = __required(1171);
+const router = __required(1174);
 const WebStateService = router.WebStateService;
 const ROUTE_INTERCEPTOR = router.ROUTE_INTERCEPTOR;
 const RouterModule = router.RouterModule;
@@ -9118,10 +9241,10 @@ __required.r(exports, 'validatorService', validatorService);
 __required.r(exports, 'AppRouteModule', AppRouteModule);
 
 },
-1175 : (module, exports, __required, global) => {
+1178 : (module, exports, __required, global) => {
 "use strict";
-const common = __required(1146);
-const core = __required(1145);
+const common = __required(1149);
+const core = __required(1148);
 /** compiled TestPlaceElement **/
 
 function TestPlaceElement() {
@@ -9140,10 +9263,10 @@ TestPlaceElement.view = /** jeli template **/ (viewRef) => { 'use strict'; var _
 __required.r(exports, 'TestPlaceElement', TestPlaceElement);
 
 },
-1176 : (module, exports, __required, global) => {
+1179 : (module, exports, __required, global) => {
 "use strict";
-const common = __required(1146);
-const core = __required(1145);
+const common = __required(1149);
+const core = __required(1148);
 /** compiled ItemList **/
 
 function ItemList() {
@@ -9161,11 +9284,11 @@ ItemList.view = /** jeli template **/ (viewRef) => { 'use strict'; var _GT = (id
 __required.r(exports, 'ItemList', ItemList);
 
 },
-1177 : (module, exports, __required, global) => {
+1180 : (module, exports, __required, global) => {
 "use strict";
-const RecordListElement = __required(1178, 'RecordListElement');
-const common = __required(1146);
-const core = __required(1145);
+const RecordListElement = __required(1181, 'RecordListElement');
+const common = __required(1149);
+const core = __required(1148);
 const STORAGE_KEY = 'jeli-todo-example';
 function loadTodos() {
     try {
@@ -9273,10 +9396,10 @@ AppRootElement.view = /** jeli template **/ (viewRef) => { 'use strict'; var _GT
 __required.r(exports, 'AppRootElement', AppRootElement);
 
 },
-1178 : (module, exports, __required, global) => {
+1181 : (module, exports, __required, global) => {
 "use strict";
-const common = __required(1146);
-const core = __required(1145);
+const common = __required(1149);
+const core = __required(1148);
 /** compiled RecordListElement **/
 
 class RecordListElement {
@@ -9316,22 +9439,22 @@ RecordListElement.view = /** jeli template **/ (viewRef) => { 'use strict'; var 
 __required.r(exports, 'RecordListElement', RecordListElement);
 
 },
-1179 : (module, exports, __required, global) => {
+1182 : (module, exports, __required, global) => {
 "use strict";
-const RecordListElement = __required(1178, 'RecordListElement');
-const RouterPageElement = __required(1173, 'RouterPageElement');
-const CalculatorComponent = __required(1172, 'CalculatorComponent');
-const AppRootElement = __required(1177, 'AppRootElement');
-const ItemList = __required(1176, 'ItemList');
-const TestPlaceElement = __required(1175, 'TestPlaceElement');
-const AppRouteModule = __required(1174, 'AppRouteModule');
-const http = __required(1170);
+const RecordListElement = __required(1181, 'RecordListElement');
+const RouterPageElement = __required(1176, 'RouterPageElement');
+const CalculatorComponent = __required(1175, 'CalculatorComponent');
+const AppRootElement = __required(1180, 'AppRootElement');
+const ItemList = __required(1179, 'ItemList');
+const TestPlaceElement = __required(1178, 'TestPlaceElement');
+const AppRouteModule = __required(1177, 'AppRouteModule');
+const http = __required(1173);
 const HttpModule = http.HttpModule;
-const form = __required(1169);
+const form = __required(1172);
 const FormModule = form.FormModule;
-const datetime = __required(1147);
+const datetime = __required(1150);
 const DateTimeModule = datetime.DateTimeModule;
-const common = __required(1146);
+const common = __required(1149);
 const CommonModule = common.CommonModule;
 /** compiled AppModule **/
 
